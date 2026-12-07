@@ -66,9 +66,9 @@
 
 	<certificate path="key.keystore" password="psychengine" alias="psychport" alias-password="psychengine" if="android" unless="debug" />
 
-    <config:android ndk-version="30" />
+    <config:android ndk-version="21" />
     <config:android min-sdk-version="21" />
-    <config:android target-sdk-version="30" />
+    <config:android target-sdk-version="34" />
 
     <set name="HXCPP_USE_SHARED_LIBCXX" value="1" />
     <set name="ANDROID_STL" value="c++_shared" />
