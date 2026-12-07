@@ -33,6 +33,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Android NDK
+        if: inputs.name == 'Android'
+        id: setup-ndk
+        uses: nttld/setup-ndk@main
+        with:
+          ndk-version: r21c
+
       - name: Setup Haxe
         if: (inputs.name == 'Android' || inputs.name == 'Windows')
         uses: krdlab/setup-haxe@v1
@@ -78,14 +85,6 @@ jobs:
           haxelib remove openfl --quiet
           haxelib install openfl 9.2.2 --quiet
           haxelib install hxcpp-debug-server --quiet
-
-      - name: Setup Android NDK
-        if: inputs.name == 'Android'
-        id: setup-ndk
-        uses: nttld/setup-ndk@main
-        with:
-          ndk-version: r27c
-          add-to-path: false
      
       - name: Configure Android
         if: inputs.name == 'Android'
