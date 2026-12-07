@@ -5,7 +5,7 @@ permissions: write-all
 
 env:
   PROJECT_NAME: VSHaxe
-  REPO_PATH: Ethantobot11/Vs-Haxe-UT
+  REPO_PATH: Ethantobot14/Vs-Haxe-UT
 
 jobs:
   get-commit-hash:
