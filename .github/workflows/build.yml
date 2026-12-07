@@ -46,13 +46,13 @@ jobs:
           java-version: '17'
 
       - name: Setup Haxe
-        if: (inputs.name == 'Android' || inputs.name == 'Windows')
+        if: inputs.name == 'Windows'
         uses: krdlab/setup-haxe@v1
         with:
           haxe-version: ${{ env.HAXE_VERSION }}
 
       - name: Setup Haxe
-        if: inputs.name == 'iOS'
+        if: (inputs.name == 'iOS' || inputs.name == 'Android')
         uses: krdlab/setup-haxe@master
         with:
           haxe-version: ${{ env.HAXE_VERSION }}
